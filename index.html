@@ -1,0 +1,1158 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>রায়পুর বার্তা ২৪ | Raipur Barta 24 - রায়পুর ও লক্ষ্মীপুরের প্রতিদিনের খবর</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandGreen: '#0f5132',
+            brandGreenLight: '#146c43',
+            brandRed: '#dc2626',
+            brandRedDark: '#b91c1c',
+            brandGold: '#d97706',
+          },
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+            bengali: ['"Noto Sans Bengali"', '"Hind Siliguri"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Breaking Ticker Animation */
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-wrapper {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 35s linear infinite;
+    }
+
+    .ticker-wrapper:hover {
+      animation-play-state: paused;
+    }
+
+    /* Hide scrollbar for horizontal pill bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth modal transition */
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 1. TOP UTILITY BAR -->
+  <div class="bg-brandGreen text-white text-xs sm:text-sm border-b border-emerald-800">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Live Date & Location -->
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 font-medium text-emerald-100">
+          <svg class="w-4 h-4 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+          রায়পুর, লক্ষ্মীপুর
+        </span>
+        <span class="text-emerald-400">|</span>
+        <span id="live-bengali-date" class="text-emerald-50"></span>
+      </div>
+
+      <!-- Quick Info Links & Facebook -->
+      <div class="flex items-center flex-wrap gap-3 sm:gap-4">
+        <button onclick="switchPage('about')" class="hover:text-amber-300 transition cursor-pointer">আমাদের সম্পর্কে</button>
+        <button onclick="switchPage('privacy')" class="hover:text-amber-300 transition cursor-pointer">গোপনীয়তা নীতি</button>
+        <button onclick="switchPage('contact')" class="hover:text-amber-300 transition cursor-pointer">যোগাযোগ</button>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-full text-xs font-semibold transition">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+          Raipur Barta 24
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER & MASTHEAD -->
+  <header class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 sm:py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      
+      <!-- Brand Logo & Title -->
+      <div onclick="resetToHome()" class="flex items-center gap-3.5 cursor-pointer group select-none">
+        <!-- Custom Vector Brand Emblem (Matches Raipur Barta 24 Identity) -->
+        <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-brandGreen bg-white shadow-md flex flex-col items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-brandRed flex flex-col items-center justify-center bg-gradient-to-b from-emerald-50 to-white">
+            <span class="text-[10px] sm:text-xs font-extrabold tracking-tight text-brandGreen leading-none">রায়পুর বার্তা</span>
+            <span class="bg-brandRed text-white text-xs sm:text-sm font-black px-1.5 py-0.5 rounded mt-0.5 leading-none shadow-sm">RB ২৪</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-brandGreen leading-none">
+              রায়পুর বার্তা <span class="bg-brandRed text-white px-2 py-0.5 rounded-md text-xl sm:text-2xl md:text-3xl">২৪</span>
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">
+            <span class="text-brandRed font-bold tracking-wider">RAIPUR BARTA 24</span> — রায়পুর ও লক্ষ্মীপুরের প্রতিদিনের খবর, এলাকার সমস্যা ও সম্ভাবনার কথা।
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Actions: Search + Publish Button -->
+      <div class="flex items-center gap-2.5 w-full md:w-auto justify-end">
+        <div class="relative flex-1 md:w-60">
+          <input 
+            type="text" 
+            id="search-input" 
+            oninput="handleSearch(this.value)"
+            placeholder="খবর বা এলাকা খুঁজুন..." 
+            class="w-full pl-9 pr-3 py-2 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:border-brandGreen transition"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <button 
+          onclick="openPublishModal()" 
+          class="inline-flex items-center gap-1.5 bg-brandRed hover:bg-brandRedDark text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-lg shadow-sm hover:shadow transition cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+          <span>সংবাদ প্রকাশ করুন</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. BREAKING NEWS TICKER ("সর্বশেষ সংবাদ") -->
+    <div class="bg-slate-900 text-white border-t border-slate-800 overflow-hidden">
+      <div class="max-w-7xl mx-auto flex items-center">
+        <div class="bg-brandRed text-white font-bold text-xs sm:text-sm px-3.5 py-2 flex items-center gap-2 shrink-0 z-10 shadow-md">
+          <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+          <span>সর্বশেষ সংবাদ</span>
+        </div>
+        <div class="overflow-hidden flex-1 py-1.5">
+          <div id="breaking-ticker" class="ticker-wrapper text-xs sm:text-sm text-slate-100 font-medium">
+            <!-- Dynamically populated headlines -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. MAIN CATEGORY NAVIGATION BAR -->
+    <nav class="bg-brandGreen text-white shadow-inner">
+      <div class="max-w-7xl mx-auto px-4 flex items-center justify-between overflow-x-auto no-scrollbar">
+        <ul id="category-nav" class="flex items-center space-x-1 py-1.5 text-sm sm:text-base font-medium whitespace-nowrap">
+          <li><button onclick="selectCategory('সব খবর')" data-cat="সব খবর" class="cat-btn px-3.5 py-1.5 rounded-md bg-white text-brandGreen font-bold transition cursor-pointer">সব খবর</button></li>
+          <li><button onclick="selectCategory('রায়পুর')" data-cat="রায়পুর" class="cat-btn px-3.5 py-1.5 rounded-md hover:bg-brandGreenLight transition cursor-pointer">রায়পুর</button></li>
+          <li><button onclick="selectCategory('লক্ষ্মীপুর')" data-cat="লক্ষ্মীপুর" class="cat-btn px-3.5 py-1.5 rounded-md hover:bg-brandGreenLight transition cursor-pointer">লক্ষ্মীপুর</button></li>
+          <li><button onclick="selectCategory('জনদুর্ভোগ ও উন্নয়ন')" data-cat="জনদুর্ভোগ ও উন্নয়ন" class="cat-btn px-3.5 py-1.5 rounded-md hover:bg-brandGreenLight transition cursor-pointer">জনদুর্ভোগ ও উন্নয়ন</button></li>
+          <li><button onclick="selectCategory('রাজনীতি')" data-cat="রাজনীতি" class="cat-btn px-3.5 py-1.5 rounded-md hover:bg-brandGreenLight transition cursor-pointer">রাজনীতি</button></li>
+          <li><button onclick="selectCategory('শিক্ষা ও স্বাস্থ্য')" data-cat="শিক্ষা ও স্বাস্থ্য" class="cat-btn px-3.5 py-1.5 rounded-md hover:bg-brandGreenLight transition cursor-pointer">শিক্ষা ও স্বাস্থ্য</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- UNION FILTER BAR (Raipur Upazila Unions) -->
+  <section id="union-filter-bar" class="bg-emerald-50/90 border-b border-emerald-200/80">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <span class="text-xs font-bold text-brandGreen uppercase tracking-wide shrink-0 flex items-center gap-1 mr-1">
+        <svg class="w-3.5 h-3.5 text-brandRed" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z" clip-rule="evenodd"/></svg>
+        রায়পুরের ইউনিয়নসমূহ:
+      </span>
+      <div id="union-pills" class="flex items-center gap-1.5 whitespace-nowrap">
+        <!-- Union pills rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- VIEW 1: NEWS PORTAL HOMEPAGE -->
+    <div id="view-news" class="space-y-8">
+      
+      <!-- Active Filter Indicator -->
+      <div id="active-filter-banner" class="hidden bg-white border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-2 text-sm">
+          <span class="text-slate-500">ফিল্টারকৃত সংবাদ:</span>
+          <span id="filter-label" class="font-bold text-brandGreen bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200"></span>
+          <span id="filter-count" class="text-xs text-slate-500"></span>
+        </div>
+        <button onclick="resetFilters()" class="text-xs font-semibold text-brandRed hover:underline cursor-pointer">সব ফিল্টার মুছুন ✕</button>
+      </div>
+
+      <!-- Featured Lead Section (Visible when showing default all news without search) -->
+      <section id="featured-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Lead Story (7 cols) -->
+        <div id="lead-story-container" class="lg:col-span-7"></div>
+        
+        <!-- Side Top Stories (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+            <h2 class="text-lg font-bold text-brandGreen flex items-center gap-2">
+              <span class="w-1.5 h-5 bg-brandRed rounded-full"></span>
+              গুরুত্বপূর্ণ ও আলোচিত খবর
+            </h2>
+            <span class="text-xs font-medium text-slate-400">রায়পুর ও লক্ষ্মীপুর</span>
+          </div>
+          <div id="side-stories-container" class="space-y-4 divide-y divide-slate-100 flex-1 flex flex-col justify-center"></div>
+        </div>
+      </section>
+
+      <!-- All / Filtered News Grid -->
+      <section>
+        <div class="flex items-center justify-between border-b-2 border-brandGreen pb-2 mb-5">
+          <h2 id="grid-heading" class="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brandRed"></span>
+            সর্বশেষ সব সংবাদ
+          </h2>
+          <span class="text-xs sm:text-sm text-slate-500 font-medium">সত্যের পথে, মানুষের পাশে</span>
+        </div>
+
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- News cards rendered dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+          <div class="w-14 h-14 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-700">কোনো সংবাদ পাওয়া যায়নি</h3>
+          <p class="text-sm text-slate-500 mt-1">অন্য কোনো ক্যাটাগরি বা ইউনিয়ন নির্বাচন করুন অথবা নতুন সংবাদ প্রকাশ করুন।</p>
+          <button onclick="resetFilters()" class="mt-4 bg-brandGreen text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-brandGreenLight transition cursor-pointer">সব সংবাদ দেখুন</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: ABOUT US PAGE ("আমাদের সম্পর্কে") -->
+    <div id="view-about" class="hidden max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-brandGreen to-brandGreenLight px-6 py-8 text-white">
+          <span class="inline-block bg-brandRed text-white text-xs font-bold px-3 py-1 rounded-full mb-2">পরিচিতি ও লক্ষ্য</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">আমাদের সম্পর্কে (About Us)</h2>
+          <p class="text-emerald-100 text-sm mt-1">Raipur Barta 24 — সত্যের পথে, মানুষের পাশে</p>
+        </div>
+        <div class="p-6 sm:p-8 space-y-5 text-slate-700 leading-relaxed text-base sm:text-lg">
+          <p>
+            <strong class="text-brandGreen">Raipur Barta 24 (রায়পুর বার্তা ২৪)</strong> রায়পুর ও লক্ষ্মীপুরের প্রতিদিনের খবর, এলাকার সমস্যা ও সম্ভাবনার কথা তুলে ধরার একটি ডিজিটাল সংবাদ মাধ্যম।
+          </p>
+          <p>
+            স্থানীয় মানুষের দৈনন্দিন জীবন, জনদুর্ভোগ, উন্নয়ন কর্মকাণ্ড, শিক্ষা, স্বাস্থ্য ও সামাজিক নানা বিষয় বস্তুনিষ্ঠভাবে পাঠকের সামনে তুলে ধরাই আমাদের লক্ষ্য। রায়পুর উপজেলার <strong>চরপাতা, কেরোয়া, বামনী, সোনাপুর, চর আবাবিল, চর বংশী ও চর মোহনাসহ</strong> প্রতিটি ইউনিয়ন ও জনপদের খবর সহজ ও নির্ভরযোগ্যভাবে পৌঁছে দিতে আমরা প্রতিশ্রুতিবদ্ধ।
+          </p>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 mt-4">
+            <h3 class="font-bold text-brandGreen text-base mb-1">সংবাদ বা তথ্য পাঠাতে যোগাযোগ করুন:</h3>
+            <p class="text-sm text-slate-600">আপনার এলাকার কোনো গুরুত্বপূর্ণ খবর, জনদুর্ভোগ বা তথ্য জানাতে আমাদের সাথে যোগাযোগ করতে পারেন:</p>
+            <p class="mt-2 font-bold text-slate-800">ইমেইল: <a href="mailto:raipurbarta24@gmail.com" class="text-brandRed hover:underline">raipurbarta24@gmail.com</a></p>
+          </div>
+          <div class="pt-2">
+            <button onclick="switchPage('news')" class="inline-flex items-center gap-2 bg-brandGreen text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-brandGreenLight transition cursor-pointer">
+              ← মূল পাতায় ফিরে যান
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: PRIVACY POLICY PAGE ("গোপনীয়তা নীতি") -->
+    <div id="view-privacy" class="hidden max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-800 to-slate-900 px-6 py-8 text-white">
+          <span class="inline-block bg-brandRed text-white text-xs font-bold px-3 py-1 rounded-full mb-2">নীতিমালা</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">গোপনীয়তা নীতি (Privacy Policy)</h2>
+          <p class="text-slate-300 text-sm mt-1">Raipur Barta 24 (রায়পুর বার্তা ২৪)</p>
+        </div>
+        <div class="p-6 sm:p-8 space-y-5 text-slate-700 leading-relaxed text-base sm:text-lg">
+          <p>
+            <strong class="text-brandGreen">Raipur Barta 24 (রায়পুর বার্তা ২৪)</strong> পাঠক ও দর্শনার্থীদের তথ্যের গোপনীয়তাকে সর্বোচ্চ গুরুত্ব দেয়।
+          </p>
+          <p>
+            আমাদের ওয়েবসাইট ভিজিট করার সময় স্বাভাবিক ব্রাউজিং ডেটা (যেমন—পেজ ভিউ বা সাধারণ ভিজিটর পরিসংখ্যান) সাইটের মান ও গতি উন্নত করার কাজে ব্যবহৃত হতে পারে। আপনি স্বেচ্ছায় ইমেইল বা যোগাযোগ ফর্মের মাধ্যমে কোনো তথ্য বা সংবাদ পাঠালে তা শুধুমাত্র যোগাযোগ বা সংবাদ যাচাইয়ের প্রয়োজনে ব্যবহৃত হয় এবং তৃতীয় কোনো পক্ষের কাছে অনুমোদন ছাড়া হস্তান্তর করা হয় না।
+          </p>
+          <p>
+            আমাদের সাইটে প্রকাশিত সংবাদ বা তথ্যের ক্ষেত্রে যথাসম্ভব যাচাই-বাছাই করা হয়। তবে কোনো তথ্য নিয়ে মতামত বা সংশোধনের প্রয়োজন হলে আমাদের সাথে যোগাযোগ করার জন্য স্বাগতম।
+          </p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <p class="font-bold text-slate-800 text-base">যোগাযোগ: <a href="mailto:raipurbarta24@gmail.com" class="text-brandRed hover:underline">raipurbarta24@gmail.com</a></p>
+          </div>
+          <div class="pt-2">
+            <button onclick="switchPage('news')" class="inline-flex items-center gap-2 bg-brandGreen text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-brandGreenLight transition cursor-pointer">
+              ← মূল পাতায় ফিরে যান
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: CONTACT PAGE ("যোগাযোগ") -->
+    <div id="view-contact" class="hidden max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-brandGreen to-emerald-800 px-6 py-8 text-white">
+          <span class="inline-block bg-brandRed text-white text-xs font-bold px-3 py-1 rounded-full mb-2">সংবাদ ও মতামত পাঠান</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">যোগাযোগ (Contact)</h2>
+          <p class="text-emerald-100 text-sm mt-1">Raipur Barta 24 (রায়পুর বার্তা ২৪)-এর সাথে যুক্ত থাকুন</p>
+        </div>
+        <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+          <!-- Contact Info -->
+          <div class="md:col-span-5 space-y-4">
+            <p class="text-slate-700 leading-relaxed">
+              রায়পুর ও লক্ষ্মীপুরের যেকোনো এলাকার খবর, জনদুর্ভোগ, উন্নয়ন কর্মকাণ্ড, সামাজিক উদ্যোগ বা আপনার মতামত আমাদের জানাতে পারেন।
+            </p>
+            <div class="space-y-3 pt-2">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-xs font-bold text-slate-400 block">ইমেইল</span>
+                <a href="mailto:raipurbarta24@gmail.com" class="text-sm font-bold text-brandRed hover:underline">raipurbarta24@gmail.com</a>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-xs font-bold text-slate-400 block">এলাকা</span>
+                <span class="text-sm font-bold text-slate-800">রায়পুর, লক্ষ্মীপুর</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-xs font-bold text-slate-400 block">ফেসবুক পেজ</span>
+                <span class="text-sm font-bold text-brandGreen">Raipur Barta 24</span>
+              </div>
+            </div>
+            <button onclick="switchPage('news')" class="inline-flex items-center gap-2 text-brandGreen font-semibold text-sm hover:underline pt-2 cursor-pointer">
+              ← মূল পাতায় ফিরে যান
+            </button>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <div class="md:col-span-7 bg-slate-50 p-5 sm:p-6 rounded-xl border border-slate-200">
+            <h3 class="text-lg font-bold text-slate-800 mb-4">সরাসরি বার্তা বা তথ্য পাঠান</h3>
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">আপনার নাম *</label>
+                <input type="text" id="contact-name" required placeholder="আপনার পূর্ণ নাম লিখুন" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-brandGreen" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">ইউনিয়ন / এলাকা *</label>
+                  <select id="contact-union" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-brandGreen">
+                    <option value="রায়পুর পৌরসভা">রায়পুর পৌরসভা</option>
+                    <option value="চরপাতা">চরপাতা</option>
+                    <option value="কেরোয়া">কেরোয়া</option>
+                    <option value="বামনী">বামনী</option>
+                    <option value="সোনাপুর">সোনাপুর</option>
+                    <option value="চর আবাবিল">চর আবাবিল</option>
+                    <option value="চর বংশী">চর বংশী</option>
+                    <option value="চর মোহনা">চর মোহনা</option>
+                    <option value="লক্ষ্মীপুর সদর/অন্যান্য">লক্ষ্মীপুর সদর/অন্যান্য</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">ইমেইল বা যোগাযোগ মাধ্যম</label>
+                  <input type="text" id="contact-email" placeholder="ঐচ্ছিক" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-brandGreen" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">খবর বা বার্তার বিবরণ *</label>
+                <textarea id="contact-message" rows="4" required placeholder="আপনার এলাকার সমস্যা, উন্নয়ন বা যেকোনো তথ্য বিস্তারিত লিখুন..." class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-brandGreen"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-brandGreen hover:bg-brandGreenLight text-white font-bold text-sm py-2.5 rounded-lg shadow transition cursor-pointer">
+                বার্তা পাঠান
+              </button>
+            </form>
+            <div id="contact-success" class="hidden mt-4 p-4 bg-emerald-100 border border-emerald-300 text-emerald-900 rounded-xl text-sm">
+              <strong>ধন্যবাদ!</strong> আপনার বার্তাটি সফলভাবে গৃহীত হয়েছে। Raipur Barta 24 টিম তথ্যটি যাচাই করে প্রয়োজনীয় ব্যবস্থা নেবে।
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FULL ARTICLE READER MODAL -->
+  <div id="article-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-5 py-3.5 bg-brandGreen text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+          <span class="bg-brandRed px-2 py-0.5 rounded text-white">রায়পুর বার্তা ২৪</span>
+          <span id="modal-category-badge" class="text-emerald-100"></span>
+        </div>
+        <button onclick="closeArticleModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="article-modal-body" class="p-5 sm:p-7 overflow-y-auto space-y-5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PUBLISH NEWS MODAL ("+ সংবাদ প্রকাশ করুন") -->
+  <div id="publish-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 bg-brandRed text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-lg font-bold">নতুন সংবাদ প্রকাশ করুন</h3>
+          <p class="text-xs text-red-100">রায়পুর বার্তা ২৪ পোর্টালে সরাসরি নতুন প্রতিবেদন যুক্ত করুন</p>
+        </div>
+        <button onclick="closePublishModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer">✕</button>
+      </div>
+
+      <form id="publish-form" onsubmit="handlePublishNews(event)" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">সংবাদের শিরোনাম (Headline) *</label>
+          <input type="text" id="pub-title" required placeholder="যেমন: রায়পুরের কেরোয়া ইউনিয়নে নতুন সেতু নির্মাণ কাজের উদ্বোধন" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-brandGreen" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ক্যাটাগরি *</label>
+            <select id="pub-category" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-brandGreen bg-white">
+              <option value="রায়পুর">রায়পুর</option>
+              <option value="লক্ষ্মীপুর">লক্ষ্মীপুর</option>
+              <option value="জনদুর্ভোগ ও উন্নয়ন">জনদুর্ভোগ ও উন্নয়ন</option>
+              <option value="রাজনীতি">রাজনীতি</option>
+              <option value="শিক্ষা ও স্বাস্থ্য">শিক্ষা ও স্বাস্থ্য</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ইউনিয়ন / এলাকা *</label>
+            <select id="pub-union" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-brandGreen bg-white">
+              <option value="চরপাতা">চরপাতা</option>
+              <option value="কেরোয়া">কেরোয়া</option>
+              <option value="বামনী">বামনী</option>
+              <option value="সোনাপুর">সোনাপুর</option>
+              <option value="চর আবাবিল">চর আবাবিল</option>
+              <option value="চর বংশী">চর বংশী</option>
+              <option value="চর মোহনা">চর মোহনা</option>
+              <option value="রায়পুর">রায়পুর (উপজেলা সদর)</option>
+              <option value="লক্ষ্মীপুর">লক্ষ্মীপুর</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ছবির লিংক (Image URL - ঐচ্ছিক)</label>
+          <input type="url" id="pub-image" placeholder="https://... (ফাঁকা রাখলে স্বয়ংক্রিয় ব্যানার যুক্ত হবে)" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-brandGreen" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">বিস্তারিত প্রতিবেদন *</label>
+          <textarea id="pub-body" rows="6" required placeholder="ঘটনার মূল বিবরণ, স্থান, স্থানীয়দের বক্তব্য ও প্রাসঙ্গিক তথ্য লিখুন (নতুন অনুচ্ছেদের জন্য Enter চাপুন)..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-brandGreen"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closePublishModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">বাতিল</button>
+          <button type="submit" class="px-5 py-2.5 text-sm font-bold bg-brandGreen hover:bg-brandGreenLight text-white rounded-lg shadow transition cursor-pointer">প্রকাশ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 border-t-4 border-brandRed mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-12 gap-8">
+      <!-- Brand Bio -->
+      <div class="md:col-span-5 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="bg-brandRed text-white font-black px-2 py-1 rounded text-sm">RB ২৪</span>
+          <h3 class="text-xl font-extrabold text-white">রায়পুর বার্তা ২৪ <span class="text-sm font-normal text-slate-400">| Raipur Barta 24</span></h3>
+        </div>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          রায়পুর ও লক্ষ্মীপুরের প্রতিদিনের খবর, এলাকার সমস্যা ও সম্ভাবনার কথা।
+        </p>
+        <p class="text-xs font-semibold text-emerald-400">
+          #RaipurBarta24 #রায়পুর #লক্ষ্মীপুর
+        </p>
+        <div class="pt-1 text-xs text-slate-400 space-y-1">
+          <p>📍 অবস্থান: রায়পুর, লক্ষ্মীপুর</p>
+          <p>✉️ ইমেইল: <a href="mailto:raipurbarta24@gmail.com" class="text-white hover:underline">raipurbarta24@gmail.com</a></p>
+        </div>
+      </div>
+
+      <!-- Quick Categories -->
+      <div class="md:col-span-3 space-y-2.5">
+        <h4 class="text-sm font-bold text-white uppercase tracking-wider border-b border-slate-800 pb-2">বিভাগসমূহ</h4>
+        <ul class="space-y-1.5 text-sm">
+          <li><button onclick="selectCategory('রায়পুর')" class="hover:text-white transition cursor-pointer">রায়পুর সংবাদ</button></li>
+          <li><button onclick="selectCategory('লক্ষ্মীপুর')" class="hover:text-white transition cursor-pointer">লক্ষ্মীপুর সংবাদ</button></li>
+          <li><button onclick="selectCategory('জনদুর্ভোগ ও উন্নয়ন')" class="hover:text-white transition cursor-pointer">জনদুর্ভোগ ও উন্নয়ন</button></li>
+          <li><button onclick="selectCategory('রাজনীতি')" class="hover:text-white transition cursor-pointer">রাজনীতি</button></li>
+          <li><button onclick="selectCategory('শিক্ষা ও স্বাস্থ্য')" class="hover:text-white transition cursor-pointer">শিক্ষা ও স্বাস্থ্য</button></li>
+        </ul>
+      </div>
+
+      <!-- Union Hashtags & Pages -->
+      <div class="md:col-span-4 space-y-3">
+        <h4 class="text-sm font-bold text-white uppercase tracking-wider border-b border-slate-800 pb-2">রায়পুরের ইউনিয়নসমূহ</h4>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button onclick="selectUnion('চরপাতা')" class="bg-slate-800 hover:bg-brandGreen px-2.5 py-1 rounded text-slate-200 transition cursor-pointer">#চরপাতা</button>
+          <button onclick="selectUnion('কেরোয়া')" class="bg-slate-800 hover:bg-brandGreen px-2.5 py-1 rounded text-slate-200 transition cursor-pointer">#কেরোয়া</button>
+          <button onclick="selectUnion('বামনী')" class="bg-slate-800 hover:bg-brandGreen px-2.5 py-1 rounded text-slate-200 transition cursor-pointer">#বামনী</button>
+          <button onclick="selectUnion('সোনাপুর')" class="bg-slate-800 hover:bg-brandGreen px-2.5 py-1 rounded text-slate-200 transition cursor-pointer">#সোনাপুর</button>
+          <button onclick="selectUnion('চর আবাবিল')" class="bg-slate-800 hover:bg-brandGreen px-2.5 py-1 rounded text-slate-200 transition cursor-pointer">#চর_আবাবিল</button>
+          <button onclick="selectUnion('চর বংশী')" class="bg-slate-800 hover:bg-brandGreen px-2.5 py-1 rounded text-slate-200 transition cursor-pointer">#চর_বংশী</button>
+          <button onclick="selectUnion('চর মোহনা')" class="bg-slate-800 hover:bg-brandGreen px-2.5 py-1 rounded text-slate-200 transition cursor-pointer">#চর_মোহনা</button>
+        </div>
+        <div class="pt-3 flex flex-wrap gap-4 text-xs text-slate-400">
+          <button onclick="switchPage('about')" class="hover:text-white cursor-pointer">আমাদের সম্পর্কে</button>
+          <button onclick="switchPage('privacy')" class="hover:text-white cursor-pointer">গোপনীয়তা নীতি</button>
+          <button onclick="switchPage('contact')" class="hover:text-white cursor-pointer">যোগাযোগ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-slate-950 py-4 px-4 text-center text-xs text-slate-500 border-t border-slate-800/80">
+      © <span id="copyright-year"></span> <strong>Raipur Barta 24 (রায়পুর বার্তা ২৪)</strong> — সর্বস্বত্ব সংরক্ষিত | সত্যের পথে, মানুষের পাশে।
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    // ==========================================
+    // 1. INITIAL SAMPLE DATA & CONFIGURATION
+    // ==========================================
+    const STORAGE_KEY = 'raipur_barta_24_articles_v1';
+
+    const UNIONS = [
+      'সব ইউনিয়ন',
+      'চরপাতা',
+      'কেরোয়া',
+      'বামনী',
+      'সোনাপুর',
+      'চর আবাবিল',
+      'চর বংশী',
+      'চর মোহনা'
+    ];
+
+    // Custom Branded SVG Fallback Generator (No external broken images)
+    function getFallbackBanner(unionName = 'রায়পুর, লক্ষ্মীপুর', category = 'সংবাদ') {
+      const safeUnion = encodeURIComponent(unionName);
+      const safeCat = encodeURIComponent(category);
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0f5132"/>
+              <stop offset="100%" stop-color="#146c43"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#bg)"/>
+          <circle cx="720" cy="80" r="140" fill="#ffffff" fill-opacity="0.05"/>
+          <circle cx="90" cy="390" r="160" fill="#dc2626" fill-opacity="0.15"/>
+          <rect x="45" y="45" width="175" height="36" rx="6" fill="#dc2626"/>
+          <text x="132" y="69" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">${category}</text>
+          <text x="400" y="210" font-family="sans-serif" font-size="44" font-weight="bold" fill="#ffffff" text-anchor="middle">রায়পুর বার্তা ২৪</text>
+          <text x="400" y="252" font-family="sans-serif" font-size="20" font-weight="bold" fill="#fde047" text-anchor="middle">RAIPUR BARTA 24 • ${unionName}</text>
+          <text x="400" y="395" font-family="sans-serif" font-size="16" fill="#d1fae5" text-anchor="middle">সত্যের পথে, মানুষের পাশে | raipurbarta24@gmail.com</text>
+        </svg>
+      `)}`;
+    }
+
+    const INITIAL_ARTICLES = [
+      {
+        id: 'art-1',
+        title: 'রায়পুরের চরপাতা ও কেরোয়া সংযোগ সড়কে দীর্ঘদিনের ভাঙাচোরা, দ্রুত সংস্কারের দাবি',
+        category: 'জনদুর্ভোগ ও উন্নয়ন',
+        union: 'চরপাতা',
+        date: 'আজ, সকাল ১০:৩০',
+        author: 'নিজস্ব প্রতিবেদক, রায়পুর',
+        image: getFallbackBanner('চরপাতা ও কেরোয়া, রায়পুর', 'জনদুর্ভোগ ও উন্নয়ন'),
+        body: [
+          'রায়পুর উপজেলার চরপাতা ও কেরোয়া ইউনিয়নের গুরুত্বপূর্ণ সংযোগ সড়কটি দীর্ঘদিন ধরে খানাখন্দ ও ভাঙাচোরা অবস্থায় পড়ে থাকায় স্থানীয় বাসিন্দা, শিক্ষার্থী ও চলাচলকারীদের চরম ভোগান্তি পোহাতে হচ্ছে। সামান্য বৃষ্টিতেই সড়কের বড় বড় গর্তে পানি ও কাদা জমে যাওয়ায় যানবাহন চলাচল ঝুঁকিপূর্ণ হয়ে পড়েছে।',
+          'স্থানীয় বাসিন্দাদের সাথে কথা বলে জানা যায়, এই সড়ক দিয়ে প্রতিদিন বাজার, স্কুল-কলেজ, মাদ্রাসা ও উপজেলা সদরে যাতায়াত করেন হাজারো মানুষ। দীর্ঘদিন সংস্কার না হওয়ায় পিচ ও খোয়ার স্তর উঠে গিয়ে চলাচলের অনুপযোগী হয়ে পড়েছে। এতে অটোরিকশা, ভ্যান ও মোটরসাইকেল চালকরা যেমন বিপাকে পড়ছেন, তেমনি রোগী বা বয়স্কদের নিয়ে যাতায়াত করতে গিয়ে প্রতিনিয়ত দুর্ভোগের শিকার হচ্ছেন এলাকাবাসী।',
+          'চরপাতা ও কেরোয়া এলাকার সচেতন নাগরিকরা জানান, দ্রুত সড়কটি সংস্কার করা হলে দুই ইউনিয়নের মানুষের যাতায়াত ও কৃষিপণ্য পরিবহন অনেক সহজ হবে। তারা সংশ্লিষ্ট কর্তৃপক্ষের সুদৃষ্টি কামনা করে দ্রুত সংস্কার কাজ শুরুর দাবি জানিয়েছেন।'
+        ]
+      },
+      {
+        id: 'art-2',
+        title: 'বাংলাদেশ প্রেসক্লাব, রায়পুর উপজেলা শাখার সদস্যদের পরিচিতি ও মতবিনিময় সভা অনুষ্ঠিত',
+        category: 'রায়পুর',
+        union: 'রায়পুর',
+        date: 'গতকাল, রাত ০৮:১৫',
+        author: 'রায়পুর বার্তা ডেস্ক',
+        image: getFallbackBanner('রায়পুর উপজেলা শাখা', 'বাংলাদেশ প্রেসক্লাব'),
+        body: [
+          'সত্য ও বস্তুনিষ্ঠ সংবাদের মাধ্যমে রায়পুর ও লক্ষ্মীপুরের মানুষের কথা তুলে ধরার প্রত্যয়ে বাংলাদেশ প্রেসক্লাব, রায়পুর উপজেলা শাখার সদস্যদের পরিচিতি ও মতবিনিময় সভা অনুষ্ঠিত হয়েছে।',
+          'সভায় উপস্থিত সাংবাদিক ও সদস্যবৃন্দ এলাকার জনদুর্ভোগ, উন্নয়ন কর্মকাণ্ড, শিক্ষা ও সামাজিক নানা ইতিবাচক উদ্যোগ দায়িত্বশীলতার সাথে গণমাধ্যমে তুলে ধরার অঙ্গীকার ব্যক্ত করেন। বক্তারা বলেন, পেশাদার ও বস্তুনিষ্ঠ সাংবাদিকতাই এলাকার উন্নয়নে কার্যকর ভূমিকা রাখতে পারে।',
+          'সভা শেষে বাংলাদেশ প্রেসক্লাব, রায়পুর উপজেলা শাখার সকল সদস্য ও রায়পুরবাসীর প্রতি আন্তরিক শুভেচ্ছা ও শুভকামনা জানানো হয়।'
+        ]
+      },
+      {
+        id: 'art-3',
+        title: 'ডাকাতিয়া নদীর নাব্যতা ও পরিবেশ রক্ষায় স্থানীয়দের সচেতনতামূলক উদ্যোগ',
+        category: 'জনদুর্ভোগ ও উন্নয়ন',
+        union: 'সোনাপুর',
+        date: 'গতকাল, বিকাল ০৪:৪৫',
+        author: 'নিজস্ব প্রতিবেদক, রায়পুর',
+        image: getFallbackBanner('ডাকাতিয়া নদী, সোনাপুর', 'পরিবেশ ও নদী রক্ষা'),
+        body: [
+          'রায়পুরের প্রাণ প্রবাহ ডাকাতিয়া নদীর নাব্যতা সংকট ও দূষণ রোধে সোনাপুরসহ নদী তীরবর্তী এলাকার সচেতন যুবসমাজ ও স্থানীয় বাসিন্দারা পরিচ্ছন্নতা ও সচেতনতামূলক উদ্যোগ গ্রহণ করেছেন।',
+          'স্থানীয়রা জানান, ডাকাতিয়া নদী রায়পুরের কৃষি, মৎস্য সম্পদ ও নৌ-যোগাযোগের জন্য অত্যন্ত গুরুত্বপূর্ণ। নদীতে প্লাস্টিক ও বর্জ্য না ফেলার জন্য বাজার ও ঘাট এলাকায় সচেতনতামূলক প্রচারণা চালানো হচ্ছে।',
+          'এলাকাবাসী নদী দখল ও দূষণ রোধে প্রশাসনের নিয়মিত তদারকি এবং প্রয়োজনীয় খনন কার্যক্রম গ্রহণের আহ্বান জানিয়েছেন।'
+        ]
+      },
+      {
+        id: 'art-4',
+        title: 'ঐতিহাসিক জ্বীনের মসজিদ ও রায়পুর মৎস্য প্রজনন কেন্দ্র ঘিরে পর্যটন সম্ভাবনা',
+        category: 'রায়পুর',
+        union: 'কেরোয়া',
+        date: '২ দিন আগে',
+        author: 'রায়পুর বার্তা ডেস্ক',
+        image: getFallbackBanner('ঐতিহাসিক জ্বীনের মসজিদ, রায়পুর', 'ঐতিহ্য ও সম্ভাবনা'),
+        body: [
+          'রায়পুর উপজেলার ঐতিহাসিক স্থাপত্য জ্বীনের মসজিদ এবং এশিয়ার অন্যতম বৃহৎ রায়পুর মৎস্য প্রজনন ও প্রশিক্ষণ কেন্দ্র ঘিরে স্থানীয় পর্যায়ে পর্যটনের নতুন সম্ভাবনা তৈরি হয়েছে। প্রতিদিনই দেশের বিভিন্ন প্রান্ত থেকে দর্শনার্থীরা এসব ঐতিহাসিক ও দর্শনীয় স্থান দেখতে আসছেন।',
+          'স্থানীয় সচেতন মহল মনে করেন, দর্শনার্থীদের জন্য উন্নত যাতায়াত ব্যবস্থা, বিশ্রামাগার ও পরিচ্ছন্ন পরিবেশ নিশ্চিত করা গেলে রায়পুরের এই ঐতিহ্যবাহী স্থানগুলো আরও আকর্ষণীয় পর্যটন কেন্দ্রে পরিণত হতে পারে, যা স্থানীয় অর্থনীতিতেও ইতিবাচক ভূমিকা রাখবে।'
+        ]
+      },
+      {
+        id: 'art-5',
+        title: 'মেঘনা নদী ও আলতাফ মাস্টার ঘাট এলাকায় জেলেদের জীবনমান উন্নয়নে সরকারি সহায়তা',
+        category: 'লক্ষ্মীপুর',
+        union: 'চর বংশী',
+        date: '২ দিন আগে',
+        author: 'লক্ষ্মীপুর প্রতিনিধি',
+        image: getFallbackBanner('মেঘনা নদী ও আলতাফ মাস্টার ঘাট', 'লক্ষ্মীপুর সংবাদ'),
+        body: [
+          'লক্ষ্মীপুরের রায়পুর উপজেলার চর বংশী ও মেঘনা নদী তীরবর্তী আলতাফ মাস্টার ঘাট এলাকার নিবন্ধিত জেলেদের জীবনমান উন্নয়ন ও বিকল্প কর্মসংস্থান সৃষ্টির লক্ষ্যে সরকারি খাদ্য ও উপকরণ সহায়তা বিতরণ করা হয়েছে।',
+          'উপজেলা প্রশাসন ও মৎস্য দপ্তরের তত্ত্বাবধানে প্রকৃত জেলেদের তালিকা যাচাই করে এই সহায়তা প্রদান করা হয়। স্থানীয় জেলেরা জানান, নিষেধাজ্ঞাকালীন সময়ে নিয়মিত ও পর্যাপ্ত সহায়তা পেলে তারা নদী ও মৎস্য সম্পদ সংরক্ষণে আরও উৎসাহিত হবেন।'
+        ]
+      },
+      {
+        id: 'art-6',
+        title: 'রায়পুর উপজেলা স্বাস্থ্য কমপ্লেক্স ও শিক্ষাপ্রতিষ্ঠানগুলোতে ডেঙ্গু প্রতিরোধে সচেতনতা কর্মসূচি',
+        category: 'শিক্ষা ও স্বাস্থ্য',
+        union: 'বামনী',
+        date: '৩ দিন আগে',
+        author: 'স্বাস্থ্য ও শিক্ষা ডেস্ক',
+        image: getFallbackBanner('বামনী, রায়পুর', 'শিক্ষা ও স্বাস্থ্য'),
+        body: [
+          'মৌসুমি রোগ ও ডেঙ্গু প্রতিরোধে রায়পুর উপজেলা স্বাস্থ্য কমপ্লেক্সের উদ্যোগে এবং বামনীসহ বিভিন্ন ইউনিয়নের শিক্ষাপ্রতিষ্ঠানগুলোতে বিশেষ সচেতনতা ও পরিচ্ছন্নতা কর্মসূচি পালিত হয়েছে।',
+          'কর্মসূচিতে শিক্ষার্থী ও অভিভাবকদের বাড়ির আঙিনা পরিষ্কার রাখা, জমে থাকা পানি অপসারণ করা এবং জ্বর হলে দ্রুত চিকিৎসকের পরামর্শ নেওয়ার আহ্বান জানানো হয়।'
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 2. APPLICATION STATE
+    // ==========================================
+    let articles = [];
+    let activeCategory = 'সব খবর';
+    let activeUnion = 'সব ইউনিয়ন';
+    let searchQuery = '';
+
+    // ==========================================
+    // 3. INITIALIZATION & STORAGE
+    // ==========================================
+    function loadArticles() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            articles = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Local storage load error:', e);
+      }
+      articles = [...INITIAL_ARTICLES];
+      saveArticles();
+    }
+
+    function saveArticles() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+      } catch (e) {
+        console.error('Local storage save error:', e);
+      }
+    }
+
+    function setLiveBengaliDate() {
+      const dateEl = document.getElementById('live-bengali-date');
+      const yearEl = document.getElementById('copyright-year');
+      const now = new Date();
+      try {
+        const formatted = now.toLocaleDateString('bn-BD', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+        dateEl.textContent = formatted;
+      } catch (e) {
+        dateEl.textContent = 'রায়পুর, লক্ষ্মীপুর';
+      }
+      if (yearEl) {
+        yearEl.textContent = now.getFullYear().toLocaleString('bn-BD', { useGrouping: false });
+      }
+    }
+
+    // ==========================================
+    // 4. RENDERING FUNCTIONS
+    // ==========================================
+    function renderTicker() {
+      const tickerEl = document.getElementById('breaking-ticker');
+      const itemsHtml = articles.slice(0, 6).map(art => `
+        <button onclick="openArticleModal('${art.id}')" class="inline-flex items-center gap-2 mx-5 hover:text-amber-300 transition cursor-pointer">
+          <span class="text-brandRed font-bold">◆</span>
+          <span>${escapeHtml(art.title)}</span>
+        </button>
+      `).join('');
+      // Duplicate for seamless continuous scroll
+      tickerEl.innerHTML = itemsHtml + itemsHtml;
+    }
+
+    function renderUnionPills() {
+      const container = document.getElementById('union-pills');
+      container.innerHTML = UNIONS.map(union => {
+        const isActive = activeUnion === union;
+        const baseClasses = 'px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer border';
+        const stateClasses = isActive
+          ? 'bg-brandGreen text-white border-brandGreen shadow-sm'
+          : 'bg-white text-slate-700 border-emerald-200 hover:bg-emerald-100';
+        return `<button onclick="selectUnion('${union}')" class="${baseClasses} ${stateClasses}">${union === 'সব ইউনিয়ন' ? union : '#' + union}</button>`;
+      }).join('');
+    }
+
+    function getFilteredArticles() {
+      return articles.filter(art => {
+        const matchCat = activeCategory === 'সব খবর' || art.category === activeCategory;
+        const matchUnion = activeUnion === 'সব ইউনিয়ন' || art.union === activeUnion;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q ||
+          art.title.toLowerCase().includes(q) ||
+          art.union.toLowerCase().includes(q) ||
+          art.category.toLowerCase().includes(q) ||
+          art.body.some(p => p.toLowerCase().includes(q));
+        return matchCat && matchUnion && matchSearch;
+      });
+    }
+
+    function renderNews() {
+      const filtered = getFilteredArticles();
+      const isDefaultView = activeCategory === 'সব খবর' && activeUnion === 'সব ইউনিয়ন' && !searchQuery.trim();
+
+      const filterBanner = document.getElementById('active-filter-banner');
+      const featuredSection = document.getElementById('featured-section');
+      const newsGrid = document.getElementById('news-grid');
+      const emptyState = document.getElementById('empty-state');
+      const gridHeading = document.getElementById('grid-heading');
+
+      // Update Filter Banner
+      if (!isDefaultView) {
+        filterBanner.classList.remove('hidden');
+        const parts = [];
+        if (activeCategory !== 'সব খবর') parts.push(`বিভাগ: ${activeCategory}`);
+        if (activeUnion !== 'সব ইউনিয়ন') parts.push(`ইউনিয়ন: #${activeUnion}`);
+        if (searchQuery.trim()) parts.push(`অনুসন্ধান: "${searchQuery.trim()}"`);
+        document.getElementById('filter-label').textContent = parts.join(' | ');
+        document.getElementById('filter-count').textContent = `(${filtered.length.toLocaleString('bn-BD')}টি সংবাদ)`;
+        gridHeading.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-brandRed"></span> নির্বাচিত সংবাদসমূহ`;
+      } else {
+        filterBanner.classList.add('hidden');
+        gridHeading.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-brandRed"></span> সর্বশেষ সব সংবাদ`;
+      }
+
+      // Handle Empty State
+      if (filtered.length === 0) {
+        featuredSection.classList.add('hidden');
+        newsGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      // Featured Section (Only on clean homepage)
+      if (isDefaultView && filtered.length >= 2) {
+        featuredSection.classList.remove('hidden');
+        const lead = filtered[0];
+        const sideStories = filtered.slice(1, 4);
+
+        document.getElementById('lead-story-container').innerHTML = `
+          <article onclick="openArticleModal('${lead.id}')" class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer h-full flex flex-col">
+            <div class="relative aspect-video overflow-hidden bg-slate-100">
+              <img 
+                src="${escapeHtml(lead.image)}" 
+                alt="${escapeHtml(lead.title)}"
+                onerror="this.onerror=null;this.src='${getFallbackBanner(lead.union, lead.category)}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute top-3 left-3 flex items-center gap-2">
+                <span class="bg-brandRed text-white text-xs font-bold px-2.5 py-1 rounded-md shadow">${escapeHtml(lead.category)}</span>
+                <span class="bg-brandGreen/95 text-white text-xs font-semibold px-2.5 py-1 rounded-md shadow">#${escapeHtml(lead.union)}</span>
+              </div>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-xs text-slate-500 mb-2">
+                  <span>🕒 ${escapeHtml(lead.date)}</span>
+                  <span>•</span>
+                  <span>${escapeHtml(lead.author)}</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 group-hover:text-brandGreen transition leading-snug">
+                  ${escapeHtml(lead.title)}
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-2.5 line-clamp-3 leading-relaxed">
+                  ${escapeHtml(lead.body[0])}
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-xs font-bold text-brandRed group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                  বিস্তারিত পড়ুন →
+                </span>
+                <span class="text-xs text-slate-400">#RaipurBarta24</span>
+              </div>
+            </div>
+          </article>
+        `;
+
+        document.getElementById('side-stories-container').innerHTML = sideStories.map(item => `
+          <article onclick="openArticleModal('${item.id}')" class="pt-3 first:pt-0 group cursor-pointer flex gap-3.5 items-start">
+            <img 
+              src="${escapeHtml(item.image)}" 
+              alt="${escapeHtml(item.title)}"
+              onerror="this.onerror=null;this.src='${getFallbackBanner(item.union, item.category)}';"
+              class="w-24 h-20 sm:w-28 sm:h-20 rounded-xl object-cover shrink-0 border border-slate-200 group-hover:opacity-90 transition"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold mb-1">
+                <span class="text-brandRed">${escapeHtml(item.category)}</span>
+                <span class="text-slate-300">•</span>
+                <span class="text-brandGreen">#${escapeHtml(item.union)}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-800 group-hover:text-brandGreen transition line-clamp-2 leading-snug">
+                ${escapeHtml(item.title)}
+              </h3>
+              <span class="text-[11px] text-slate-400 mt-1 block">${escapeHtml(item.date)}</span>
+            </div>
+          </article>
+        `).join('');
+      } else {
+        featuredSection.classList.add('hidden');
+      }
+
+      // Render Grid Cards
+      newsGrid.innerHTML = filtered.map(art => `
+        <article onclick="openArticleModal('${art.id}')" class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col cursor-pointer">
+          <div class="relative aspect-video bg-slate-100 overflow-hidden">
+            <img 
+              src="${escapeHtml(art.image)}" 
+              alt="${escapeHtml(art.title)}"
+              onerror="this.onerror=null;this.src='${getFallbackBanner(art.union, art.category)}';"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 bg-brandGreen text-white text-xs font-bold px-2.5 py-1 rounded-md shadow">
+              ${escapeHtml(art.category)}
+            </span>
+            <span class="absolute bottom-2.5 right-2.5 bg-slate-900/80 text-white text-[11px] font-semibold px-2 py-0.5 rounded">
+              #${escapeHtml(art.union)}
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs text-slate-400 mb-1.5 flex items-center justify-between">
+                <span>🕒 ${escapeHtml(art.date)}</span>
+                <span>${escapeHtml(art.author)}</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-brandGreen transition leading-snug line-clamp-2">
+                ${escapeHtml(art.title)}
+              </h3>
+              <p class="text-sm text-slate-600 mt-2 line-clamp-3 leading-relaxed">
+                ${escapeHtml(art.body[0])}
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-brandRed group-hover:underline">বিস্তারিত পড়ুন →</span>
+              <span class="text-[11px] font-medium text-slate-400">#রায়পুর #লক্ষ্মীপুর</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ==========================================
+    // 5. NAVIGATION, FILTERS & VIEWS
+    // ==========================================
+    function switchPage(pageName) {
+      const views = ['news', 'about', 'privacy', 'contact'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== pageName);
+      });
+
+      const unionBar = document.getElementById('union-filter-bar');
+      if (unionBar) {
+        unionBar.classList.toggle('hidden', pageName !== 'news');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetToHome() {
+      resetFilters();
+      switchPage('news');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      switchPage('news');
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-cat') === cat;
+        if (isSelected) {
+          btn.classList.add('bg-white', 'text-brandGreen', 'font-bold');
+          btn.classList.remove('hover:bg-brandGreenLight');
+        } else {
+          btn.classList.remove('bg-white', 'text-brandGreen', 'font-bold');
+          btn.classList.add('hover:bg-brandGreenLight');
+        }
+      });
+      renderNews();
+    }
+
+    function selectUnion(union) {
+      activeUnion = union;
+      switchPage('news');
+      renderUnionPills();
+      renderNews();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      switchPage('news');
+      renderNews();
+    }
+
+    function resetFilters() {
+      activeCategory = 'সব খবর';
+      activeUnion = 'সব ইউনিয়ন';
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      selectCategory('সব খবর');
+      renderUnionPills();
+      renderNews();
+    }
+
+    // ==========================================
+    // 6. FULL ARTICLE READER MODAL & FB COPY
+    // ==========================================
+    function openArticleModal(id) {
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
+
+      const unionTag = art.union.replace(/\s+/g, '_');
+      const fbCaption = `${art.title}\n\n${art.body[0]}\n\nবিস্তারিত পড়ুন: ${window.location.href.split('#')[0]}#${art.id}\n\n#RaipurBarta24 #রায়পুর #লক্ষ্মীপুর #${unionTag}`;
+
+      document.getElementById('modal-category-badge').textContent = `• ${art.category} • #${art.union}`;
+      
+      const paragraphsHtml = art.body.map(p => `<p class="text-slate-700 leading-relaxed text-base sm:text-lg">${escapeHtml(p)}</p>`).join('');
+
+      document.getElementById('article-modal-body').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-emerald-50 text-brandGreen border border-emerald-200 text-xs font-bold px-2.5 py-1 rounded-md">${escapeHtml(art.category)}</span>
+            <span class="bg-red-50 text-brandRed border border-red-200 text-xs font-bold px-2.5 py-1 rounded-md">#${escapeHtml(art.union)}</span>
+            <span class="text-xs text-slate-500 ml-auto">🕒 ${escapeHtml(art.date)} | ${escapeHtml(art.author)}</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+            ${escapeHtml(art.title)}
+          </h2>
+
+          <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+            <img 
+              src="${escapeHtml(art.image)}" 
+              alt="${escapeHtml(art.title)}"
+              onerror="this.onerror=null;this.src='${getFallbackBanner(art.union, art.category)}';"
+              class="w-full max-h-96 object-cover"
+            />
+          </div>
+
+          <div class="space-y-4 pt-2">
+            ${paragraphsHtml}
+          </div>
+
+          <!-- Facebook Post Caption Helper Box -->
+          <div class="mt-6 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-brandGreen uppercase tracking-wide flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-blue-600 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                ফেসবুক পেজে শেয়ার করার রেডি ক্যাপশন
+              </span>
+              <button 
+                onclick="copyFbCaption()" 
+                class="bg-brandGreen hover:bg-brandGreenLight text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition cursor-pointer inline-flex items-center gap-1.5"
+              >
+                📋 ফেসবুক পোস্ট ক্যাপশন কপি করুন
+              </button>
+            </div>
+            <textarea id="fb-caption-box" readonly rows="5" class="w-full text-xs sm:text-sm bg-white border border-slate-200 rounded-lg p-3 text-slate-700 focus:outline-none">${escapeHtml(fbCaption)}</textarea>
+          </div>
+
+          <!-- Editorial Contact Footer -->
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>তথ্য বা মতামত পাঠাতে: <a href="mailto:raipurbarta24@gmail.com" class="text-brandRed font-semibold hover:underline">raipurbarta24@gmail.com</a></span>
+            <button onclick="closeArticleModal()" class="text-slate-700 font-bold hover:text-brandRed cursor-pointer">বন্ধ করুন ✕</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('article-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArticleModal() {
+      document.getElementById('article-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function copyFbCaption() {
+      const textarea = document.getElementById('fb-caption-box');
+      if (!textarea) return;
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('ফেসবুক পোস্ট ক্যাপশন ও হ্যাশট্যাগ কপি হয়েছে!');
+      } catch (err) {
+        showToast('ক্যাপশন কপি করা সম্ভব হয়নি, অনুগ্রহ করে ম্যানুয়ালি কপি করুন।');
+      }
+    }
+
+    // ==========================================
+    // 7. PUBLISH NEW ARTICLE MODAL & HANDLER
+    // ==========================================
+    function openPublishModal() {
+      document.getElementById('publish-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePublishModal() {
+      document.getElementById('publish-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handlePublishNews(e) {
+      e.preventDefault();
+      const title = document.getElementById('pub-title').value.trim();
+      const category = document.getElementById('pub-category').value;
+      const union = document.getElementById('pub-union').value;
+      const imageInput = document.getElementById('pub-image').value.trim();
+      const bodyRaw = document.getElementById('pub-body').value.trim();
+
+      if (!title || !bodyRaw) return;
+
+      const paragraphs = bodyRaw
+        .split(/\n+/)
+        .map(p => p.trim())
+        .filter(Boolean);
+
+      const newArticle = {
+        id: 'art-' + Date.now(),
+        title,
+        category,
+        union,
+        date: 'এইমাত্র প্রকাশিত',
+        author: 'রায়পুর বার্তা ডেস্ক',
+        image: imageInput || getFallbackBanner(union, category),
+        body: paragraphs
+      };
+
+      articles.unshift(newArticle);
+      saveArticles();
+
+      document.getElementById('publish-form').reset();
+      closePublishModal();
+      resetToHome();
+      renderTicker();
+      showToast('নতুন সংবাদ সফলভাবে প্রকাশিত হয়েছে!');
+    }
+
+    // ==========================================
+    // 8. CONTACT FORM HANDLER
+    // ==========================================
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('contact-form');
+      const successBox = document.getElementById('contact-success');
+      form.reset();
+      successBox.classList.remove('hidden');
+      showToast('আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে!');
+    }
+
+    // ==========================================
+    // 9. UTILITIES (ESCAPE HTML & TOAST)
+    // ==========================================
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg border-l-4 border-brandRed flex items-center gap-2 pointer-events-auto transition-opacity duration-300';
+      toast.innerHTML = `<span class="text-emerald-400">✔</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Close modals on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeArticleModal();
+        closePublishModal();
+      }
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      setLiveBengaliDate();
+      loadArticles();
+      renderTicker();
+      renderUnionPills();
+      renderNews();
+    });
+  </script>
+</body>
+</html>
+```
